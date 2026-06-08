@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
+</head>
+<style>
+    body {
+        font-family: "Black Ops One", system-ui;
+        background-color: rgb(55, 116, 131);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .obok {
+        background-color: rgba(0, 0, 0, 0.354);
+        padding: 20px;
+        border-radius: 100px;
+        margin-top: 100px;
+        flex-direction: row;
+        display: flex;
+    }
+
+    .ikonka {
+        cursor: pointer;
+        height: 250px;
+        transition: all 0.3s;
+    }
+
+    .poleGry {
+        text-align: center;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        display: flex;
+        border-radius: 100px;
+        height: 700px;
+        width: 50%;
+        background-color: rgb(141, 232, 255);
+    }
+
+    .ikonka:hover {
+        transform: scale(0.9);
+    }
+
+    .ikonka:active {
+        transform: scale(1.2);
+    }
+
+    .przeciwnikPole {
+        padding-left: 40px;
+        padding-right: 40px;
+        padding-bottom: 20px;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        color: rgb(255, 255, 255);
+        border-radius: 30px;
+        background-color: rgba(39, 39, 39, 0.624);
+        height: 250px;
+        width: 250px;
+        font-size: 40px;
+    }
+
+    @keyframes powiekszenie {
+        0% {
+            transform: scale(20%);
+        }
+
+        50% {
+            transform: scale(120%);
+        }
+
+        100% {
+            transform: scale(100%);
+        }
+    }
+
+    @media(max-width:768px) {
+        body {
+            font-family: "Black Ops One", system-ui;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .obok {
+            background-color: rgba(0, 0, 0, 0.354);
+            padding: 20px;
+            border-radius: 100px;
+            margin-top: 200px;
+            flex-direction: row;
+            display: flex;
+        }
+
+        .ikonka {
+            cursor: pointer;
+            height: 100px;
+            transition: all 0.3s;
+        }
+
+        .poleGry {
+            text-align: center;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+            display: flex;
+            border-radius: 100px;
+            height: 600px;
+            width: 380px;
+            background-color: rgb(141, 232, 255);
+        }
+
+        .ikonka:hover {
+            transform: scale(0.9);
+        }
+
+        .ikonka:active {
+            transform: scale(1.2);
+        }
+
+        .przeciwnikPole {
+            padding-top: 20px;
+            padding-left: 40px;
+            padding-right: 40px;
+            padding-bottom: 20px;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            color: rgb(255, 255, 255);
+            border-radius: 30px;
+            background-color: rgba(39, 39, 39, 0.624);
+            height: 150px;
+            width: 250px;
+            font-size: 40px;
+        }
+
+        #obrazek {
+            background-color: rgba(0, 0, 0, 0.16);
+            border-radius: 100%;
+            padding: 20px;
+            height: 120px;
+        }
+    }
+</style>
+
+<body>
+    <section class="poleGry">
+        <section class="przeciwnikPole">
+            <p id="wynik" style="margin-bottom: 10px;">Kliknij aby zacząć</p>
+            <img src="" id="obrazek" alt="" height="150px">
+        </section>
+        <section class="obok">
+            <img src="kamien.png" alt="" class="ikonka" id="kamien">
+            <img src="papier.png" alt="" class="ikonka" id="papier">
+            <img src="nozyce.png" alt="" class="ikonka" id="nozyce">
+        </section>
+    </section>
+
+</body>
+<script>
+    const startBtn = document.getElementById("startbtn")
+    const obrazek = document.getElementById("obrazek")
+    const wynik = document.getElementById("wynik")
+    const kamien = document.getElementById("kamien")
+    const papier = document.getElementById("papier")
+    const nozyce = document.getElementById("nozyce")
+
+    kamien.addEventListener("click", function () {
+        obrazek.style.animation = "none"
+        void obrazek.offsetWidth
+
+        let wylosowana = Math.floor(Math.random() * 4)
+        if (wylosowana == 0) {
+            return
+        }
+        if (wylosowana == 1) {
+            wynik.textContent = "Remis"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "kamien.png"
+
+        }
+        if (wylosowana == 2) {
+            wynik.textContent = "Przegrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "papier.png"
+        }
+        if (wylosowana == 3) {
+            wynik.textContent = "Wygrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "nozyce.png"
+        }
+    })
+    papier.addEventListener("click", function () {
+        obrazek.style.animation = "none"
+        void obrazek.offsetWidth
+        let wylosowana = Math.floor(Math.random() * 4)
+        if (wylosowana == 0) {
+            return
+        }
+        if (wylosowana == 1) {
+            wynik.textContent = "Wygrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "kamien.png"
+        }
+        if (wylosowana == 2) {
+            wynik.textContent = "Remis"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "papier.png"
+        }
+        if (wylosowana == 3) {
+            wynik.textContent = "Przegrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "nozyce.png"
+        }
+    })
+    nozyce.addEventListener("click", function () {
+        obrazek.style.animation = "none"
+        void obrazek.offsetWidth
+        let wylosowana = Math.floor(Math.random() * 4)
+        if (wylosowana == 0) {
+            return
+        }
+        if (wylosowana == 1) {
+            wynik.textContent = "Przegrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "kamien.png"
+        }
+        if (wylosowana == 2) {
+            wynik.textContent = "Wygrales"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "papier.png"
+        }
+        if (wylosowana == 3) {
+            wynik.textContent = "Remis"
+            obrazek.style.animation = "powiekszenie 0.4s"
+            obrazek.src = "nozyce.png"
+        }
+    })
+
+</script>
+
+</html>
